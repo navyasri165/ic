@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pet Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🐾 Pet Management System</h1>
+        <p>Manage your pets and their registration details</p>
+    </header>
+
+    <div class="container">
+
+        <section class="form-section">
+            <h2 id="formTitle">Register New Pet</h2>
+
+            <form id="petForm">
+
+                <input type="hidden" id="petId">
+
+                <div class="form-group">
+                    <label>Pet Name</label>
+                    <input type="text" id="petName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Pet Type</label>
+                    <input type="text" id="petType" placeholder="Dog, Cat, etc." required>
+                </div>
+
+                <div class="form-group">
+                    <label>Breed</label>
+                    <input type="text" id="breed" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Owner Name</label>
+                    <input type="text" id="ownerName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Owner Phone</label>
+                    <input type="tel" id="ownerPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Registration Date</label>
+                    <input type="date" id="registrationDate" required>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" id="submitBtn">
+                        Add Pet
+                    </button>
+
+                    <button type="button" class="cancel-btn"
+                        onclick="resetForm()">
+                        Clear
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="search-section">
+            <h2>Search Pet</h2>
+
+            <div class="search-box">
+                <input type="number" id="searchId"
+                    placeholder="Enter Pet ID">
+
+                <button onclick="searchPet()">Search</button>
+
+                <button class="show-btn" onclick="getAllPets()">
+                    Show All
+                </button>
+            </div>
+
+            <div id="searchResult"></div>
+        </section>
+
+        <section class="table-section">
+            <h2>Registered Pets</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Pet Name</th>
+                            <th>Type</th>
+                            <th>Breed</th>
+                            <th>Age</th>
+                            <th>Owner</th>
+                            <th>Phone</th>
+                            <th>Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="petTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>Pet Management System | Spring Boot + MySQL</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
